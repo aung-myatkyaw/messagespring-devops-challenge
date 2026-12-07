@@ -114,7 +114,7 @@ jobs:
 
       - name: Upload scan results
         if: ${{ !github.event.repository.private }}
-        uses: github/codeql-action/upload-sarif@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: trivy-image.sarif
           category: image-${{ inputs.image-name }}
@@ -156,7 +156,7 @@ jobs:
 
       - name: Configure AWS credentials (OIDC)
         if: env.PUSH == 'true'
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           role-to-assume: ${{ inputs.aws-role-arn }}
           role-session-name: gha-${{ github.run_id }}-${{ github.run_attempt }}
@@ -164,7 +164,7 @@ jobs:
 
       - name: Log in to ECR
         if: env.PUSH == 'true'
-        uses: aws-actions/amazon-ecr-login@03f1aad4c6c7ffd436567f42f9384779290529bd # v2.1.7
+        uses: aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783 # v2.2.0
 
       # ECR tags are immutable, so pushing a tag that exists fails. A re-run
       # for the same commit finds its image already there and reuses it.
